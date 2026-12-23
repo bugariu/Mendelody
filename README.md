@@ -17,3 +17,7 @@ The name combines Gregor Mendel, the pioneer of genetics, with melody.
 ## Status
 
 Idea phase, there is no code yet.
+
+## License
+
+GNU General Public License, version 2 or (at your option) any later version. The full text is in [LICENSE.md](LICENSE.md).
