@@ -85,7 +85,10 @@ Answers the core question before anything bigger is built: does breeding make mu
 - [x] Script for listening test 2: with and without a plan, both with harmony knowledge. The plan is a motif, a blueprint (such as A A' B A') and a line of target notes over the four bars. The halves of a pair are compared directly: which one is better, or neither, or both?
 - [x] Listening test 2: stopped after two rounds, because three could no longer give a clear result. The plan won 4 of 7 decided pairs, so it is not proven to be better. One melody of 20 was worth hearing again: a four-note figure that moves down bar by bar in the same rhythm. Rare hits are what evolution is for, so breeding starts now.
 - [x] Breeding script. Genes: mode with second chord, three figures (rhythm and contour separate), form, line. Founders: the four melodies of the two pairs rated "both good". Six melodies per generation: four children chosen by the penalties, each the best of 12, one wildcard that ignores the penalties, and one newcomer.
-- [ ] Breed about 10 generations. If the wildcards are liked often, the penalties are too strict.
+- [x] Scripts in English in `prototype/`, for Linux and Windows
+- [ ] Try the scripts on a real Windows machine (so far only simulated)
+- [x] 10 generations bred (60 melodies). No progress visible in the ratings: 17 of 30 liked in generations 1 to 5, 15 of 30 in 6 to 10. Bred melodies were liked as often (22 of 40) as wildcards (5 of 10) and newcomers (5 of 10). The line was inbred: 29 of 40 bred melodies start their first three bars on the same notes. The penalties hardly select: 39 of 40 bred melodies had none, and disliked melodies had no more than liked ones.
+- [ ] Against inbreeding: parents that differ from each other, less weight for favourites, more newcomers
 - [ ] Blind test: after about 10 generations, first against last generation. Stage 1 starts only if the later melodies are clearly preferred.
 
 ## Stage 1: ideas

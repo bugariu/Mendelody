@@ -16,7 +16,7 @@ The name combines Gregor Mendel, the pioneer of genetics, with melody.
 
 ## Status
 
-Idea phase, there is no code yet.
+Idea phase. The first experiments, small Python scripts for breeding short melodies by ear, are in [prototype](prototype/README.md).
 
 ## License
 
