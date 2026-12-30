@@ -29,3 +29,11 @@ python3 listening_test.py
 ```
 
 You hear five pairs of melodies and choose the better one of each pair. One of the two follows a plan (a motif and a line of target notes), the other one does not. Which is which is told at the end.
+
+## Blind test
+
+```
+python3 blind_test.py
+```
+
+After ten rated generations: you hear eight pairs, each with one bred melody of generations 1 and 2 and one of generations 9 and 10, and choose the better one. Which is which is told at the end. The test runs once per breeding line; stopping early saves nothing. For another line: `--line my-line`

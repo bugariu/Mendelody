@@ -89,7 +89,8 @@ Answers the core question before anything bigger is built: does breeding make mu
 - [ ] Try the scripts on a real Windows machine (so far only simulated)
 - [x] 10 generations bred (60 melodies). No progress visible in the ratings: 17 of 30 liked in generations 1 to 5, 15 of 30 in 6 to 10. Bred melodies were liked as often (22 of 40) as wildcards (5 of 10) and newcomers (5 of 10). The line was inbred: 29 of 40 bred melodies start their first three bars on the same notes. The penalties hardly select: 39 of 40 bred melodies had none, and disliked melodies had no more than liked ones.
 - [ ] Against inbreeding: parents that differ from each other, less weight for favourites, more newcomers
-- [ ] Blind test: after about 10 generations, first against last generation. Stage 1 starts only if the later melodies are clearly preferred.
+- [x] Script for the blind test: 8 pairs, a bred melody of generations 1 and 2 against one of 9 and 10. Measured beforehand: the late ones have 8 to 10 or 18 to 21 notes (early 11 to 18), 3 of 8 are in minor and 4 of 8 end on the high tonic (early none). Two late ones (9.6 and 10.5) are nearly the same melody.
+- [ ] Blind test. Stage 1 starts only if the later melodies are clearly preferred: at least 7 of 8 decided pairs, or all of 5 to 7.
 
 ## Stage 1: ideas
 
