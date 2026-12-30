@@ -77,6 +77,50 @@ Ten songs that exist as MP3 and MIDI, 60 seconds each, scored only where MIDI an
 - No gain: averaging similar bars, separating into six instead of four tracks. Vocals are weak.
 - By ear still poor. Next: decode the left and right guitar separately (their channels are almost independent in most songs), and a finer grid for fast playing.
 
+### Finding: roles in metal and rock songs (2026-12-30)
+
+272 different MIDI files, mostly metal and rock: about 30 years old transcriptions of unknown accuracy. 250 of them lie on the beat grid and were compared bar by bar, each bar with the 8 bars before it. Roles were assigned by track name and instrument, checked only in samples. Median over the songs:
+
+| Role | Songs | identical | transposed | same rhythm only | new |
+|---|---|---|---|---|---|
+| Drums | 234 | 71 % | - | 2 % | 27 % |
+| Bass | 230 | 61 % | 5 % | 12 % | 18 % |
+| Guitar | 226 | 56 % | 2 % | 8 % | 31 % |
+| Vocals | 153 | 21 % | 0 % | 13 % | 63 % |
+| Lead guitar | 31 | 23 % | 0 % | 8 % | 60 % |
+
+The medians are taken per column, so a row need not add up to 100 %.
+
+- Repetition as a gene per track is confirmed. The 4 % for vocals in the finding above are at the low end: only 11 of 153 songs have so little.
+- Vocals rarely enter on beat 1: after a rest 22 % of the entries are on it, 44 % in the second half of the bar (pickups), 35 % later in the first half.
+- 53 % of the repeated vocal passages are one bar long, 34 % two or three bars.
+- An eighth grid is enough for vocals from about 135 bpm. In slower songs only 47 % of the vocal bars fit (median).
+- More than three equal notes in a row are normal in vocals: 12 times per song (median). The breeding script penalizes them.
+- 92 % of the kick drum hits fall on a bass note (45 % by chance). Where bass and guitar strike together, the bass plays the lowest guitar note in 79 % of the cases (medians).
+- Minor dominates: the minor third outweighs the major one in 206 of 248 songs. Aeolian fits best most often (117), then Phrygian (40) and Dorian (37), harmonic minor only twice. The tonic was estimated from the bass. This describes the style, not music in general, so the mode weights stay as they are.
+
+### Finding: melodies in free music and in metal (2026-12-30)
+
+Are the findings on vocals general, or only true for metal? Compared with PDMX pieces without license conflict that are traditional or by composers who died before 1955. **The PDMX genres pop, rock, metal and jazz were left out:** they contain well-known protected songs that uploaders marked as CC0. Same script for all groups, one melody track per piece, medians over the pieces:
+
+| | Metal vocals | Traditional, sung | Traditional, instrumental | Classical, sung | Classical, instrumental |
+|---|---|---|---|---|---|
+| Pieces | 158 | 114 | 403 | 428 | 322 |
+| Bar identical to one of the 8 before | 21 % | 30 % | 40 % | 6 % | 11 % |
+| Bar with the same rhythm only | 13 % | 27 % | 27 % | 27 % | 31 % |
+| Bars with a note on beat 1 | 57 % | 100 % | 100 % | 82 % | 92 % |
+| Entries on beat 1 (*) | 20 % | 30 % | 31 % | 28 % | 31 % |
+| Entries in the second half of the bar (*) | 47 % | 55 % | 57 % | 49 % | 48 % |
+| Notes in runs of more than three equal ones | 19 % | 4 % | 0 % | 5 % | 0 % |
+| Repeated passages of one bar (*) | 53 % | 42 % | 38 % | 62 % | 48 % |
+
+(*) counted over all pieces of the group. Entry: first note after a rest or a long note, at least 1.5 quarters after the last one began.
+
+- General: phrases often begin with a pickup. Between the pickups the bars still have a note on beat 1, less often in metal.
+- General: repeated passages are one bar long in 38 to 62 % of the cases, so the length of a figure should vary.
+- In this older music, reusing a rhythm with new pitches is about twice as common as in metal vocals.
+- In metal, but rare in this older music: long runs of equal notes, and bars without a note on beat 1. That does not make them special to metal, because no other modern style was compared here. Both are taste, so they become genes.
+
 ## Crawling: one voice, four bars
 
 Answers the core question before anything bigger is built: does breeding make music audibly better? Throw-away Python scripts, MIDI only, one voice, fixed tempo, tonic and sound. No alleles, no app, no MP3. Chords steer the melody but are not heard. Only the whole piece is rated.
@@ -89,6 +133,8 @@ Answers the core question before anything bigger is built: does breeding make mu
 - [ ] Try the scripts on a real Windows machine (so far only simulated)
 - [x] 10 generations bred (60 melodies). No progress visible in the ratings: 17 of 30 liked in generations 1 to 5, 15 of 30 in 6 to 10. Bred melodies were liked as often (22 of 40) as wildcards (5 of 10) and newcomers (5 of 10). The line was inbred: 29 of 40 bred melodies start their first three bars on the same notes. The penalties hardly select: 39 of 40 bred melodies had none, and disliked melodies had no more than liked ones.
 - [ ] Against inbreeding: parents that differ from each other, less weight for favourites, more newcomers
+- [ ] After the blind test, from the findings on melodies: allow pickups before a figure that still starts on beat 1, make the length of a figure (1 to 3 bars) a gene, make the tolerance for repeated notes a gene instead of a fixed penalty
+  - The genes must be able to reach old and modern styles. Lowest and highest median of the measured styles (from classical and traditional to pop, hip-hop and metal; statistics only): identical bars 6 to 44 %, same rhythm only 8 to 31 %, bars with a note on beat 1 57 to 100 %, notes in runs of more than three equal ones 0 to 30 %.
 - [x] Script for the blind test: 8 pairs, a bred melody of generations 1 and 2 against one of 9 and 10. Measured beforehand: the late ones have 8 to 10 or 18 to 21 notes (early 11 to 18), 3 of 8 are in minor and 4 of 8 end on the high tonic (early none). Two late ones (9.6 and 10.5) are nearly the same melody.
 - [ ] Blind test. Stage 1 starts only if the later melodies are clearly preferred: at least 7 of 8 decided pairs, or all of 5 to 7.
 
@@ -112,7 +158,7 @@ Answers the core question before anything bigger is built: does breeding make mu
 
 - [ ] Playlist analysis in the app: MIDI files, based on stage 0
 - [ ] Playlist analysis in the app: MP3/FLAC, rough features such as tempo and key first
-- [ ] Drums
+- [ ] Drums; starting rule: the kick drum falls on bass notes
 - [ ] Song form as genes
 
 ## Stage 3: endless music
@@ -129,6 +175,8 @@ Answers the core question before anything bigger is built: does breeding make mu
 
 ## Resolved
 
+- Old and modern styles must both fit into the range of the genes; no style is preferred (2026-12-30)
+- Music from the internet is used for analysis only if it is legal and free; a CC0 mark by an uploader is not enough for modern songs (2026-12-30)
 - Crawl before walking: start with one voice and MIDI, refine when needed; the program knows chords, circle of fifths and modes from the start (2026-12-25)
 - Stage 0 uses PDMX and throw-away Python scripts, reduced to motifs and starting values (2026-12-23)
 - Goals and their order, no fixed genre, both playlist formats, C++/Qt, rating per track (2026-12-23)
